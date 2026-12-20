@@ -1,183 +1,176 @@
-﻿# OFFSCRIPT (Firebase-configured)
+﻿# OFFSCRIPT — Wear Your Own Rules.
 
-**OFFSCRIPT** is a complete mock fashion e-commerce shopping experience built as a Software Development Intern engineering assignment.
+OFFSCRIPT is a fashion e-commerce website built as part of a Software Development Intern engineering assignment.
 
-> **Tagline:** Wear your own rules.
+The idea was to create a modern online store for unisex fashion and accessories, with a bold visual identity and a smooth shopping experience. Users can browse products, choose variants, manage their shopping bag, apply coupons, complete a mock checkout and view their order confirmation.
 
-OFFSCRIPT is a bold, contemporary unisex fashion-and-accessories brand for urban individuals. The app demonstrates a realistic end-to-end shopping flow with mock data, cart management, coupon validation, pricing logic, mock payment handling, and order confirmation. **No real payment gateway or real financial transaction is used.**
+**Live Website:** https://offscript-46ffe.web.app/  
+**GitHub Repository:** https://github.com/arsiahullur/offscript
 
-## Firebase services used (as requested)
+---
 
-1. **Firebase Authentication** – Email/password register, login, logout (client-side Firebase Auth SDK).
-2. **Cloud Firestore** – Stores `users`, `products`, `coupons`, per-user `carts`, and `orders`.
-3. **Firebase Storage** – Product image / asset upload support (`client/src/services/storage.js`) + Storage security rules.
-4. **Firebase Hosting** – Frontend deployment via `firebase.json` (serves `client/dist` as SPA).
-5. **Cloud Functions** – **Not used** (no server-side logic required for this mock app). This also avoids Blaze-only Functions deployment.
+## A look at OFFSCRIPT
 
-The app keeps the existing UI/flow and includes local fallbacks so the demo still works in local/mock mode if Firebase is not configured.
+OFFSCRIPT is designed around a simple idea: fashion should be a way to express yourself.
 
-## Screens / Routes
+The interface uses bold typography, contrasting colours and product-focused layouts to give the store a contemporary streetwear feel.
 
-1. `/` Product Listing
-2. `/bag` Shopping Bag
-3. `/coupons` Coupons
-4. `/checkout` Checkout & Payment (mock)
-5. `/success` Order Success
-6. `/login` Sign in (Firebase Auth)
-7. `/register` Create account (Firebase Auth)
+## Features
 
-## What changed for Firebase (without rewriting the app)
-
-- Added Firebase client config (`client/src/services/firebase.js`) using **Vite env vars**.
-- Added Firebase Auth context + login/register pages.
-- Added Firestore service helpers for products/coupons/cart/orders.
-- Updated shop context to:
-  - load products/coupons from Firestore when configured (fallback to local seed/API)
-  - persist cart in localStorage (guest) and sync cart to Firestore for signed-in users
-  - create mock orders in Firestore for signed-in users (fallback to local/mock if needed)
-- Added Storage helper + `storage.rules` for image/asset uploads.
-- Added Firebase Hosting config (`firebase.json`, `.firebaserc`, Firestore/Storage rules).
-- Replaced Render deployment instructions with Firebase instructions.
+- Browse fashion and accessories across different categories.
+- Search, filter and sort products.
+- Select product variants such as size and colour.
+- Add, update and remove items from the shopping bag.
+- Apply discount coupons and view updated prices.
+- Create an account and log in using email and password.
+- Save cart data and orders using Firebase.
+- Choose between UPI, card, net banking and cash on delivery.
+- Complete a simulated checkout and view order confirmation.
+- Responsive layouts for mobile and desktop.
 
 ## Tech Stack
 
-- **Frontend:** React, Vite, JavaScript, React Router, Context + useReducer
-- **Firebase:** Auth, Cloud Firestore, Storage, Hosting
-- **Legacy local mock backend (optional):** Node/Express/Mongo in `server/` (not required for Firebase Hosting)
+**Frontend**
+- React
+- JavaScript
+- Vite
+- HTML
+- CSS
+- React Router
 
-## Project Structure (key files)
+**Firebase**
+- Firebase Authentication
+- Cloud Firestore
+- Firebase Storage
+- Firebase Hosting
 
-```text
-client/
-  src/
-    context/AuthContext.jsx
-    context/ShopContext.jsx
-    services/firebase.js
-    services/firestore.js
-    services/storage.js
-    services/api.js
-    pages/Login.jsx
-    pages/Register.jsx
-firebase.json
-.firebaserc
-firestore.rules
-firestore.indexes.json
-storage.rules
-.env.example
+**Tools**
+- Git and GitHub
+- VS Code
+
+## How the shopping flow works
+
+The application is divided into five main shopping screens:
+
+1. **Product Listing** – Browse products, explore categories and select variants.
+2. **Shopping Bag** – Manage quantities, remove items and view the price breakdown.
+3. **Coupons** – Check available offers and apply discount codes.
+4. **Checkout** – Select an address and payment method.
+5. **Order Success** – View order details after completing the mock payment.
+
+Users can also register and log in through Firebase Authentication.
+
+## Firebase Integration
+
+Firebase is used for authentication and storing application data.
+
+- **Authentication:** Handles email/password registration and login.
+- **Cloud Firestore:** Stores user information, products, coupons, carts and orders.
+- **Firebase Storage:** Supports product image uploads.
+- **Firebase Hosting:** Hosts the deployed application.
+
+The application also includes local mock data so the shopping experience can run without Firebase configuration. Authentication requires Firebase credentials.
+
+Cloud Functions are not used in this project.
+
+## Running the Project Locally
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/arsiahullur/offscript.git
+cd offscript
 ```
 
-## Setup
+### 2. Install dependencies
 
-### 1) Install dependencies
 ```bash
 npm install
 npm install --workspace client
 ```
 
-### 2) Create Firebase project and enable services
-In Firebase Console (https://console.firebase.google.com):
+### 3. Configure Firebase
 
-1. **Create project** (or use existing).
-2. **Authentication** -> Sign-in method -> enable **Email/Password**.
-3. **Firestore Database** -> Create database (Production mode recommended) -> apply `firestore.rules`.
-4. **Storage** -> Get started / enable bucket -> apply `storage.rules`.
-5. **Hosting** -> Get started (for deployment).
-6. **Project settings** -> Your apps -> Web app -> copy Firebase config values.
+Create a Firebase project and enable:
 
-**Cloud Functions:** not required. Do not enable/deploy.
+- Email/Password Authentication
+- Cloud Firestore
+- Firebase Storage (if using image uploads)
 
-### 3) Configure environment variables
-Copy `.env.example` to `client/.env` (or root `.env` for local use) and fill values:
+Create a `.env` file inside the `client` directory and add your Firebase web app configuration:
 
 ```env
-VITE_FIREBASE_API_KEY=...
-VITE_FIREBASE_AUTH_DOMAIN=...
-VITE_FIREBASE_PROJECT_ID=...
-VITE_FIREBASE_STORAGE_BUCKET=...
-VITE_FIREBASE_MESSAGING_SENDER_ID=...
-VITE_FIREBASE_APP_ID=...
-VITE_FIREBASE_MEASUREMENT_ID=   # optional
+VITE_FIREBASE_API_KEY=your_api_key
+VITE_FIREBASE_AUTH_DOMAIN=your_auth_domain
+VITE_FIREBASE_PROJECT_ID=your_project_id
+VITE_FIREBASE_STORAGE_BUCKET=your_storage_bucket
+VITE_FIREBASE_MESSAGING_SENDER_ID=your_sender_id
+VITE_FIREBASE_APP_ID=your_app_id
 ```
 
-Also update `.firebaserc` default project ID:
+Use the values from your Firebase project settings. Do not commit your actual environment file.
 
-```json
-{
-  "projects": { "default": "your-firebase-project-id" }
-}
-```
-
-## Firestore data model
-
-- `users/{uid}`: `{ uid, name, email, createdAt, updatedAt }`
-- `products/{productId}`: product fields (`name`, `brand`, `category`, `price`, `mrp`, `image`/`imageUrl`, `variants`, etc.)
-- `coupons/{CODE}`: coupon fields (`code`, `type`, `value`, `maxDiscount`, `minOrder`, `expiresOn`, ...)
-- `carts/{uid}`: `{ uid, items: [...], appliedCoupon, updatedAt }`
-- `orders/{autoId}`: `{ orderId, requestId, userId, items, totals, address, payment, status, createdAt }`
-
-### Product images (Firebase Storage)
-- Current product images are included locally in `client/public/images/products/` (so the UI works immediately).
-- To use Firebase Storage images:
-  1. Upload images to Storage path like `products/<filename>`.
-  2. Save the download URL in Firestore product doc as `imageUrl`.
-  3. The UI already supports `imageUrl` (falls back to local `image`).
-
-## Security rules (included)
-
-- `firestore.rules`
-  - `users/{uid}`: owner read/write only
-  - `carts/{uid}`: owner read/write only
-  - `orders/{orderId}`: signed-in user can create/read only their own orders; no client update/delete
-  - `products/*`, `coupons/*`: public read; client writes disabled
-- `storage.rules`
-  - `products/**`: public read; authenticated image uploads (size/type limited)
-  - `users/{uid}/**`: owner-only read/write
-
-**Important:** Never put Firebase Admin SDK credentials/private keys in frontend code. This project uses only Firebase Web SDK config values.
-
-## Run locally
+### 4. Start the application
 
 ```bash
 npm run dev
 ```
-Frontend: http://localhost:5173
 
-If Firebase env vars are missing, the app still runs in local/mock mode (local catalogue/cart + local mock orders). Login/register requires Firebase config.
+The application will be available at:
+
+`http://localhost:5173`
+
+If Firebase environment variables are not configured, the app can still run in local mock mode. Firebase authentication and cloud persistence will not be available in that mode.
 
 ## Build
+
+To create a production build:
 
 ```bash
 npm run build
 ```
 
-## Deploy to Firebase Hosting
+## Deployment
 
-Install Firebase CLI (once):
+The frontend is deployed using Firebase Hosting.
+
+To deploy your own version:
+
+1. Install Firebase CLI:
+
 ```bash
 npm install -g firebase-tools
 ```
 
-Login and deploy:
+2. Sign in:
+
 ```bash
 firebase login
-firebase use your-firebase-project-id
-npm run build
-firebase deploy --only hosting,firestore:rules,storage
 ```
 
-(You can deploy hosting only with `firebase deploy --only hosting`.)
+3. Select your Firebase project:
 
-## Free-tier / Blaze notes (flagged)
+```bash
+firebase use your-firebase-project-id
+```
 
-- **Should work on free Spark tier:** Auth (Email/Password), Firestore, Hosting, Firebase Web SDK.
-- **Cloud Functions:** requires **Blaze** plan to deploy. Not used in this project.
-- **Firebase Storage:** code/rules are included, but Storage availability can depend on project/console status. If Console asks to upgrade when enabling Storage, that feature requires **Blaze** for your project. In that case, keep using local/hosted images and Firestore product `image`/`imageUrl` URLs.
-- No paid services are assumed.
+4. Build and deploy:
 
-## Mock payment note
+```bash
+npm run build
+firebase deploy --only hosting
+```
 
-Checkout is a mock/demo flow only. No real payment gateway or real financial transaction is used. Card details are not stored or sent to a real processor.
+Firestore and Storage rules can be deployed separately when needed.
 
-## Footer
+## Mock Payment
 
-Every screen includes: `Made with ❤️ by Arsia Hullur`
+The checkout flow is implemented for demonstration purposes only.
+
+It includes UPI, debit/credit card, net banking and cash on delivery options. Payment processing is simulated; no real transaction takes place and card details are not sent to a payment provider.
+
+## Project Note
+
+This project was built to explore how a complete e-commerce flow works, from product selection and pricing calculations to checkout and order management.
+
+**Made with ❤️ by Arsia Hullur**
