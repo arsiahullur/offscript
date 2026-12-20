@@ -1,0 +1,44 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+    function isOwner(uid) {
+      return isSignedIn() && request.auth.uid == uid;
+    }
+
+    // User profiles: users can read/write only their own document.
+    match /users/{uid} {
+      allow read, create, update: if isOwner(uid);
+      allow delete: if false;
+    }
+
+    // Per-user cart: only the owner can read/write.
+    match /carts/{uid} {
+      allow read, create, update: if isOwner(uid);
+      allow delete: if isOwner(uid);
+    }
+
+    // Orders: authenticated user can create their own order and read their own orders.
+    // No client updates/deletes (prevents tampering).
+    match /orders/{orderId} {
+      allow create: if isSignedIn() && request.resource.data.userId == request.auth.uid;
+      allow read: if isSignedIn() && resource.data.userId == request.auth.uid;
+      allow update, delete: if false;
+    }
+
+    // Product catalogue: public read, no client writes (seed via console/admin workflow).
+    match /products/{productId} {
+      allow read: if true;
+      allow write: if false;
+    }
+
+    // Coupons: public read, no client writes.
+    match /coupons/{couponId} {
+      allow read: if true;
+      allow write: if false;
+    }
+  }
+}
